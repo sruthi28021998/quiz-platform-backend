@@ -64,6 +64,17 @@ A REST API for a full-stack quiz platform, built with **Node.js**, **Express**, 
 - CORS restricted to the configured frontend origin
 - Centralized error handling — no stack traces leaked to clients
 
+### Extra Features (Beyond the Original Project Spec)
+
+These were added during development, beyond what the original spec required:
+
+- **Negative marking** — every question can deduct marks for a wrong answer (default: 0.25 per question), configurable per question by the admin. Unanswered questions are never penalized.
+- **Multi-select ("select all that apply") questions** — in addition to standard single-answer (radio button) questions, a question can require selecting multiple correct options (checkboxes). Scoring requires an exact match of the full correct set — no partial credit.
+- **Per-attempt question randomization** — instead of showing every student the same fixed question order, each attempt draws a fresh, deterministic-but-random order (and, for smaller `questions_per_attempt` values, a random subset) of the question bank. Two attempts by the same student will very likely see different questions or a different order.
+- **Three difficulty tiers per topic** — each subject (HTML, CSS, JavaScript, React, Node.js, Python, Database) has separate Beginner/Intermediate and Advanced quizzes, each with its own 20-question bank.
+- **Code-reading questions** — several "predict the output" / "find the bug" style questions with real multi-line code snippets are mixed into the JavaScript, React, Node.js, and Python question banks.
+- **Configurable questions-per-attempt** — admins can control exactly how many questions (out of the full bank) are shown per attempt, from the quiz edit screen.
+
 ---
 
 ## Tech Stack
@@ -86,7 +97,7 @@ A REST API for a full-stack quiz platform, built with **Node.js**, **Express**, 
 ```
 quiz-platform-backend/
 ├── package.json
-├── .env
+├── .env.example
 ├── .gitignore
 ├── README.md
 └── src/
@@ -151,7 +162,7 @@ npm install
 Copy the example file and fill in your own values:
 
 ```bash
-cp .env
+cp .env.example .env
 ```
 
 See [Environment Variables](#environment-variables) below for what each value means.
