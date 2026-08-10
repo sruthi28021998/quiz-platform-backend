@@ -86,7 +86,7 @@ A REST API for a full-stack quiz platform, built with **Node.js**, **Express**, 
 ```
 quiz-platform-backend/
 ├── package.json
-├── .env.example
+├── .env
 ├── .gitignore
 ├── README.md
 └── src/
@@ -151,7 +151,7 @@ npm install
 Copy the example file and fill in your own values:
 
 ```bash
-cp .env.example .env
+cp .env
 ```
 
 See [Environment Variables](#environment-variables) below for what each value means.
