@@ -46,7 +46,7 @@ app.use('/api', globalLimiter);
 app.get('/', (req, res) => {
   res.json({ 
     success: true, 
-    message: "Quiz Platform Backend is running successfully!" 
+    message: "API is healthy" 
   });
 });
 
