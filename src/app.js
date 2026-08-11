@@ -43,7 +43,12 @@ const globalLimiter = rateLimit({
 });
 app.use('/api', globalLimiter);
 
-app.get('/api/health', (req, res) => res.json({ success: true, message: 'API is healthy.' }));
+app.get('/', (req, res) => {
+  res.json({ 
+    success: true, 
+    message: "Quiz Platform Backend is running successfully!" 
+  });
+});
 
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
