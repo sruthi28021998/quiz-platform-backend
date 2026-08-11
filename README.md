@@ -9,6 +9,7 @@ A REST API for a full-stack quiz platform, built with **Node.js**, **Express**, 
 ## Table of Contents
 
 - [Features](#features)
+- [Extra Features](#extra-features-beyond-the-original-project-spec)
 - [Tech Stack](#tech-stack)
 - [Project Structure](#project-structure)
 - [Getting Started](#getting-started)
@@ -64,9 +65,9 @@ A REST API for a full-stack quiz platform, built with **Node.js**, **Express**, 
 - CORS restricted to the configured frontend origin
 - Centralized error handling — no stack traces leaked to clients
 
-### Extra Features (Beyond the Original Project Spec)
+---
 
-These were added during development, beyond what the original spec required:
+## Extra Features (Beyond the Original Project Spec)
 
 - **Negative marking** — every question can deduct marks for a wrong answer (default: 0.25 per question), configurable per question by the admin. Unanswered questions are never penalized.
 - **Multi-select ("select all that apply") questions** — in addition to standard single-answer (radio button) questions, a question can require selecting multiple correct options (checkboxes). Scoring requires an exact match of the full correct set — no partial credit.
@@ -93,52 +94,52 @@ These were added during development, beyond what the original spec required:
 ---
 
 ## Project Structure
-
-```
 quiz-platform-backend/
 ├── package.json
-├── .env.example
+├── .env
 ├── .gitignore
 ├── README.md
+├── postman_collection.json
+├── postman_environment.json
+├── TESTING.md
 └── src/
-    ├── app.js                     # Express app setup, middleware, route mounting
-    ├── server.js                  # Entry point
-    ├── config/
-    │   └── db.js                  # PostgreSQL connection pool
-    ├── db/
-    │   ├── schema.sql             # Full database schema
-    │   ├── migrate.js             # Applies schema.sql
-    │   ├── seed.js                # Seeds default admin + sample data
-    │   └── seedTopicQuizzes.js    # Seeds full question banks per topic/difficulty
-    ├── middleware/
-    │   ├── auth.js                # requireAuth, requireRole, optionalAuth
-    │   └── errorHandler.js        # Validation + centralized error handling
-    ├── utils/
-    │   ├── jwt.js                 # Token signing/verification
-    │   ├── apiError.js            # Custom error class + async handler wrapper
-    │   ├── mailer.js              # Email sending (console fallback)
-    │   └── shuffle.js             # Deterministic seeded shuffle (question randomization)
-    ├── controllers/
-    │   ├── authController.js
-    │   ├── userController.js
-    │   ├── categoryController.js
-    │   ├── quizController.js
-    │   ├── questionController.js
-    │   ├── attemptController.js
-    │   ├── studentDashboardController.js
-    │   ├── adminController.js
-    │   └── leaderboardController.js
-    └── routes/
-        ├── authRoutes.js
-        ├── userRoutes.js
-        ├── categoryRoutes.js
-        ├── quizRoutes.js
-        ├── questionRoutes.js
-        ├── attemptRoutes.js
-        ├── studentDashboardRoutes.js
-        ├── adminRoutes.js
-        └── leaderboardRoutes.js
-```
+├── app.js # Express app setup, middleware, route mounting
+├── server.js # Entry point
+├── config/
+│ └── db.js # PostgreSQL connection pool
+├── db/
+│ ├── schema.sql # Full database schema
+│ ├── migrate.js # Applies schema.sql
+│ ├── seed.js # Seeds default admin + sample data
+│ └── seedTopicQuizzes.js # Seeds full question banks per topic/difficulty
+├── middleware/
+│ ├── auth.js # requireAuth, requireRole, optionalAuth
+│ └── errorHandler.js # Validation + centralized error handling
+├── utils/
+│ ├── jwt.js # Token signing/verification
+│ ├── apiError.js # Custom error class + async handler wrapper
+│ ├── mailer.js # Email sending (console fallback)
+│ └── shuffle.js # Deterministic seeded shuffle (question randomization)
+├── controllers/
+│ ├── authController.js
+│ ├── userController.js
+│ ├── categoryController.js
+│ ├── quizController.js
+│ ├── questionController.js
+│ ├── attemptController.js
+│ ├── studentDashboardController.js
+│ ├── adminController.js
+│ └── leaderboardController.js
+└── routes/
+├── authRoutes.js
+├── userRoutes.js
+├── categoryRoutes.js
+├── quizRoutes.js
+├── questionRoutes.js
+├── attemptRoutes.js
+├── studentDashboardRoutes.js
+├── adminRoutes.js
+└── leaderboardRoutes.js
 
 ---
 
@@ -159,13 +160,7 @@ npm install
 
 ### Configure environment variables
 
-Copy the example file and fill in your own values:
-
-```bash
-cp .env.example .env
-```
-
-See [Environment Variables](#environment-variables) below for what each value means.
+This project uses a `.env` file (already included in the repo). Open `.env` in the project root and confirm/edit the values to match your local setup — see [Environment Variables](#environment-variables) below for what each one means.
 
 ### Set up the database
 
@@ -222,7 +217,7 @@ Expected response:
 | `RATE_LIMIT_WINDOW_MS` | Rate limit window in milliseconds | `900000` |
 | `RATE_LIMIT_MAX` | Max requests per window per IP | `200` |
 
-**Never commit your real `.env` file.** Only `.env.example` (with placeholder values) should be tracked in Git.
+**Never share your real `.env` values publicly (JWT secrets, database password).**
 
 ---
 
@@ -348,32 +343,31 @@ All authenticated requests require an `Authorization: Bearer <token>` header.
 
 ## Screenshots
 
-> Add your own screenshots to the `screenshots/` folder in this repo, then reference them below using the same filenames. Suggested shots to capture (from Postman, curl, or your browser's dev tools Network tab):
+> Add each screenshot to the `screenshots/` folder in this repo using the filenames below, then it will render automatically here on GitHub.
 
-| Screenshot | File to add |
-|---|---|
-| `GET /api/health` response | `screenshots/health-check.png` |
-| Successful login response (Postman) | `screenshots/login-response.png` |
-| Quiz list response | `screenshots/quiz-list-response.png` |
-| Quiz attempt start response (showing randomized questions) | `screenshots/attempt-start-response.png` |
-| Attempt submission / scored result response | `screenshots/attempt-result-response.png` |
-| Admin analytics response | `screenshots/admin-analytics-response.png` |
-| `pgAdmin` / `psql` view of the database tables | `screenshots/database-tables.png` |
+### API Responses (Postman)
 
-Example of how to embed them once added:
-```md
-![Login response](screenshots/login-response.png)
-```
+![Login Response](screenshots/login-response.png)
+![Quiz List Response](screenshots/quiz-list-response.png)
+![Attempt Start Response](screenshots/attempt-start-response.png)
+![Attempt Result Response](screenshots/attempt-result-response.png)
+![Postman Test Suite Results](screenshots/postman-test-results.png)
+
+### Server & Database
+
+![Server Running](screenshots/server-running.png)
+![Health Check](screenshots/health-check.png)
+![Database Tables](screenshots/database-tables.png)
+![Sample Data](screenshots/sample-data.png)
+
+To take clean screenshots on Windows: press `Win + Shift + S` to open the Snipping Tool, select the area you want (terminal window, browser tab, Postman response panel, or pgAdmin panel), then paste (`Ctrl + V`) into Paint and save as `.png` into this repo's `screenshots/` folder using the exact filenames above.
 
 ---
 
 ## Default Credentials (after seeding)
-
-```
 Admin:
-  Email: admin@quizplatform.com
-  Password: Admin@12345
-```
+Email: admin@quizplatform.com
+Password: Admin@12345
 
 **Change this password immediately in any real/shared deployment.**
 
