@@ -34,6 +34,15 @@ app.use(express.json({ limit: '1mb' }));
 app.use(cookieParser());
 app.use(morgan(process.env.NODE_ENV === 'production' ? 'combined' : 'dev'));
 
+// Friendly root response - useful for a quick "is it alive" check when visiting
+// the bare deployed URL directly (e.g. https://your-backend.onrender.com/)
+app.get('/', (req, res) => {
+  res.json({
+    success: true,
+    message: 'Quiz backend platform is running successfully',
+  });
+});
+
 // General rate limiter for the whole API
 const globalLimiter = rateLimit({
   windowMs: Number(process.env.RATE_LIMIT_WINDOW_MS) || 15 * 60 * 1000,
@@ -43,12 +52,7 @@ const globalLimiter = rateLimit({
 });
 app.use('/api', globalLimiter);
 
-app.get('/', (req, res) => {
-  res.json({ 
-    success: true, 
-    message: "Quiz backend platform is running successfully" 
-  });
-});
+app.get('/api/health', (req, res) => res.json({ success: true, message: 'API is healthy.' }));
 
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
