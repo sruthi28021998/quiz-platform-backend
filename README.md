@@ -346,16 +346,16 @@ All authenticated requests require an `Authorization: Bearer <token>` header.
 
 ### API Responses (Postman)
 
-![Login Response](screenshots/login-response.png)
-![Quiz List Response](screenshots/quiz-list-response.png)
-![Attempt Start Response](screenshots/attempt-start-response.png)
-![Postman Test Suite Results](screenshots/postman-test-results.png)
+-[Login Response](screenshots/login-response.png)
+-[Quiz List Response](screenshots/quiz-list-response.png)
+-[Attempt Start Response](screenshots/attempt-start-response.png)
+-[Postman Test Suite Results](screenshots/postman-test-results.png)
 
 ### Server & Database
 
-![Server Running](screenshots/server-running.png)
-![Health Check](screenshots/health-check.png)
-![Database Tables](screenshots/database-tables.png)
+-[Server Running](screenshots/server-running.png)
+-[Health Check](screenshots/health-check.png)
+-[Database Tables](screenshots/database-tables.png)
 
 
 To take clean screenshots on Windows: press `Win + Shift + S` to open the Snipping Tool, select the area you want (terminal window, browser tab, Postman response panel, or pgAdmin panel), then paste (`Ctrl + V`) into Paint and save as `.png` into this repo's `screenshots/` folder using the exact filenames above.
