@@ -347,14 +347,19 @@ All authenticated requests require an `Authorization: Bearer <token>` header.
 ### API Responses (Postman)
 
 -[Login Response](screenshots/login-response.png)
+
 -[Quiz List Response](screenshots/quiz-list-response.png)
+
 -[Attempt Start Response](screenshots/attempt-start-response.png)
+
 -[Postman Test Suite Results](screenshots/postman-test-results.png)
 
 ### Server & Database
 
 -[Server Running](screenshots/server-running.png)
+
 -[Health Check](screenshots/health-check.png)
+
 -[Database Tables](screenshots/database-tables.png)
 
 
